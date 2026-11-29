@@ -93,3 +93,7 @@ pwsh -NoProfile -File tools\dev_check.ps1
 **例外**：子套件 `skills/dashi-ppt/project/packages/html-deck-to-pptx`（匯出引擎）是**專有元件**，僅授權作為本 skill 的組成部分使用，不得單獨提取、複製或再散布（詳見該目錄下的 LICENSE）。
 
 Copyright (c) 2026 [chuspeeism](https://github.com/chuspeeism)。本 fork 的維護性修改同樣以 AGPL-3.0 釋出。授權與 attribution 的完整說明見 [`NOTICE.md`](NOTICE.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
