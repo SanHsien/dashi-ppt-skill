@@ -10,7 +10,7 @@
 `origin` 是 `SanHsien/dashi-ppt-skill`，`upstream` 是原作者 repo，預設分支皆為 `main`。
 保留原作者、AGPL-3.0 授權與產品 `skills/`、`npm-dist/`、`.claude-plugin/`。本 fork 的維護差異記在 [`FORK.md`](FORK.md) 與 [`docs/DECISIONS.md`](docs/DECISIONS.md)。
 
-主要開發與完整驗收環境是 **Windows 11 + PowerShell**；Ubuntu CI 補跨平台相容性。產品執行時需要 **Node.js 20+**，匯出 PPTX / PDF 另需本機 Chrome / Chromium / Edge。
+主要開發與完整驗收環境是 **Windows 11 + PowerShell**；CI 只在 Windows 跑。產品執行時需要 **Node.js 20+**，匯出 PPTX / PDF 另需本機 Chrome / Chromium / Edge。
 
 ## 硬性邊界
 

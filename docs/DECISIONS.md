@@ -5,6 +5,12 @@
 
 ---
 
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Linux 測試矩陣已移除，Windows 用最低版 Python 3.9 與最新版 3.14 各跑一次 `tools/dev_check.ps1`；中間版本不再逐一測。上面或下面仍提到 Ubuntu 的舊決定只供追溯。CodeQL、上游檢查與相依檢查留在 Linux runner，因為它們與平台無關。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
+
 ## 2026-12-25 — D-22 上游 issue #47（匯入自訂 PPT 母版）不採用
 
 - **內容**：希望解析使用者上傳的 `.pptx` 母版，映射成自訂主題，匯出時沿用原母版。

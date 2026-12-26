@@ -24,7 +24,7 @@
 | `tools/validate_skills.py` | 產品 skill frontmatter 驗證（Windows 可跑，不依賴 bash） |
 | `tools/check_upstream_updates.py` | commit／PR／issue 三面向水位檢查 |
 | `tools/check_dependency_freshness.py` | 雙來源：`requirements-dev.txt` 對 PyPI、workflow 釘住的 Actions 對 GitHub Releases |
-| `.github/workflows/ci.yml` | Ubuntu 3.9–3.14 + Windows Python 3.14：pytest / ruff / skill 驗證 / `node --check` / 連結 |
+| `.github/workflows/ci.yml` | Windows Python 3.9 與 3.14：pytest / ruff / skill 驗證 / `node --check` / 連結 |
 | `.github/workflows/upstream-check.yml` | 每週對上游做未審查 commit／PR／issue 檢查 |
 | `.github/workflows/codeql.yml`、`dependency-freshness.yml` | 安全掃描與依賴新鮮度 |
 | `.cursor/rules/no-upstream-pr.mdc` | fork 的 PR 邊界機器層 |

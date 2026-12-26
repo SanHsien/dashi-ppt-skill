@@ -67,7 +67,7 @@ python tools\check_dependency_freshness.py        # 產生 dependency-freshness-
 
 | Workflow | 觸發 | 內容 |
 |---|---|---|
-| `ci.yml` | push / PR / 手動 | Ubuntu Python 3.9–3.14 逐步跑 gate 的各步驟；Windows 3.14 直接跑 `dev_check.ps1` |
+| `ci.yml` | push / PR / 手動 | Windows Python 3.9 與 3.14 各跑一次 `dev_check.ps1` |
 | `codeql.yml` | push / PR / 每週 / 手動 | JavaScript-TypeScript 與 Python `security-extended` |
 | `upstream-check.yml` | 每週一 / 手動 | 上游 commit／PR／issue 未審查項目，有就紅燈 |
 | `dependency-freshness.yml` | 每月 1 號 / 手動 | 宣告範圍對 PyPI 比對，加上 open Dependabot PR 清單 |

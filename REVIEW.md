@@ -3,7 +3,7 @@
 - Review date: 2026-09-04（2026-11-02 更新 ruff 複審狀態）
 - Fork point: 上游 `7cb23347f91cda1a5519eafc8c040704e389535a`（`Publish skill v0.4.11`，2026-07-30）
 - Upstream watermarks（以 `tools/upstream_baseline.json` 為準）: commit `21dc7e5`（v0.4.14，已審查、整包未合併，見 D-13）；`reviewed_pr_through` = **36**、`reviewed_issue_through` = **44**（2026-10-17 審查，D-14）
-- Primary environment: Windows 11、PowerShell、Python 3.14（本機）、CI Ubuntu 3.9–3.14 + Windows 3.14、Node.js 26（本機）／22（CI）
+- Primary environment: Windows 11、PowerShell、Python 3.14（本機）、CI Windows 3.9 與 3.14、Node.js 26（本機）／22（CI）
 - Status: 維護骨架可用；產品樹原則上不動（D-02），**例外**：維護者核可的安全性修補（R-07 esbuild、R-08 image-size、D-12 CodeQL 四組）與 D-14 採納的上游 PR #34／幾何檢測（v0.5.0）
 
 ## 結論
