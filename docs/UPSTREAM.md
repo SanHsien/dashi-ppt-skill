@@ -56,6 +56,8 @@ python tools/check_upstream_updates.py --strict
 | 2026-10-17 | `21dc7e5` | 36 | 44 | 採納上游 PR #34（Windows 執行路徑相容性修復與 `/api/list-decks` 介面）；整合幾何跑版檢測引擎（`inspect:geometry`）；審查 issue #44（npm 發布版本狀態）；雙端門禁綠燈，升版至 `v0.5.0`。詳見 [`DECISIONS.md`](DECISIONS.md) D-14。 |
 | 2026-11-09 | `d2b7538` | 45 | 44 | 上游 SLIDESIGN 贊助商 commit（`39f988e`、merge `d2b7538`）與 PR #45 審查：只把贊助商段落與 logo 鏡像進 `README.zh-CN.md`，繁中與英文入口依規定不轉載；無產品樹變動。詳見 [`DECISIONS.md`](DECISIONS.md) D-17。 |
 | 2026-11-22 | `d2b7538` | 45 | 46 | 無新 commit／PR；審查 issue #46（技能目錄 371 檔／57 MiB 超出第三方 DSH 安裝器上限）：打包結構屬上游決定，本線依 D-02 不改產品樹。詳見 [`DECISIONS.md`](DECISIONS.md) D-19。 |
+| 2026-12-25 | `d2b7538` | 45 | 47 | 無新 commit／PR；審查 issue #47（匯入自訂 PPT 母版），屬新功能且無可移植修正，本線不採用。詳見 [`DECISIONS.md`](DECISIONS.md) D-22。 |
+| 2026-12-27 | `d2b7538` | 45 | 47 | 官方 `main`、PR、issue 重查均無新未審項目；重確認 v0.4.12–v0.4.14 整包不移植，並記錄下一次整包對齊的觸發條件。詳見 [`DECISIONS.md`](DECISIONS.md) D-23。 |
 
 ## 本 fork 不同步的東西
 

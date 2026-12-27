@@ -18,6 +18,24 @@
 - **重審條件**：上游實作了這個功能，或維護者自己需要套用機關母版。
 - **水位**：issue 46 → 47；commit、PR 沒有新項目。
 
+## 2026-12-27 — D-23 重查上游水位：v0.4.12–v0.4.14 整包維持不移植
+
+**範圍與證據**：官方 `upstream/main` 仍是 `d2b75389ca056a3a8fb5b997b79a098acce0c189`，與 baseline 相同；`git ls-remote upstream refs/heads/main`、`python tools/check_upstream_updates.py --strict` 均完成。checker exit 0，確認沒有新 commit、沒有高於 PR #45 的項目、沒有高於 issue #47 的項目。
+
+這三個發版 commit 仍是 `31581dcc`（v0.4.12）、`f595ea6d`（v0.4.13）、`21dc7e5f`（v0.4.14）。從 fork point `7cb23347` 到目前 upstream tip 的產品樹統計為 122 檔、+5333/-12384；現行 fork 保留的安全／Windows 修補與 upstream tip 至少在 `template-swiss.html`、`start-preview-server.mjs`、`serve-preview-https.mjs`、`preview-export-auth.mjs` 分歧，不能把發版包當成可直接覆蓋的同步輸入。
+
+**裁決**：
+
+| 項目 | 判斷 | 理由 |
+| --- | --- | --- |
+| v0.4.12／v0.4.14 發版整包 | defer（整包不移植） | 主要是重產生的產品與發佈包；直接重放會丟掉本 fork 已驗證的安全／Windows 修補，且未取得整包重建後的固定輸入生成與匯出證據。 |
+| v0.4.13 `write-safe-props.mjs` | defer（不單獨移植） | 它依賴 v0.4.12 的 `projection.structure`，本產品樹沒有同一資料流；單獨搬移不能形成可驗證的修正。 |
+| 版本字串、marketplace 與發版識別檔 | not-applicable | 不構成本 fork 的產品或維護需求。 |
+
+**整包對齊條件／下次觸發**：只有在維護者明確核准以某個 upstream 發版為基底重建產品樹，並重放 D-12、D-14、D-20、D-21 等 fork 修補；或上游新版明確包含影響本 fork 安全邊界的修正時，才重新評估。屆時必須以固定輸入跑完整生成／匯出產物比對、Windows `dev_check.ps1` 與相關安全測試。除此之外，重查同一個 `d2b7538` 只更新審查日期，不推進任何水位。
+
+---
+
 ## 2026-11-22 — D-21 SKILL.md 移除失效命令 `showcase:update`；幾何量測不再全面排除截圖
 
 **問題**（prompt audit 第 3 批）：

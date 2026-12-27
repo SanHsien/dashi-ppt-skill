@@ -1,10 +1,10 @@
 # Repository review（Windows-first）
 
-- Review date: 2026-09-04（2026-11-02 更新 ruff 複審狀態）
+- Review date: 2026-12-27（含上游水位重查與 D-23 整包對齊裁決）
 - Fork point: 上游 `7cb23347f91cda1a5519eafc8c040704e389535a`（`Publish skill v0.4.11`，2026-07-30）
-- Upstream watermarks（以 `tools/upstream_baseline.json` 為準）: commit `21dc7e5`（v0.4.14，已審查、整包未合併，見 D-13）；`reviewed_pr_through` = **36**、`reviewed_issue_through` = **44**（2026-10-17 審查，D-14）
+- Upstream watermarks（以 `tools/upstream_baseline.json` 為準）: commit `d2b7538`（v0.4.12–v0.4.14 與後續上游更新均已審查、整包未合併，見 D-13、D-23）；`reviewed_pr_through` = **45**、`reviewed_issue_through` = **47**（2026-12-27 重查）
 - Primary environment: Windows 11、PowerShell、Python 3.14（本機）、CI Windows 3.9 與 3.14、Node.js 26（本機）／22（CI）
-- Status: 維護骨架可用；產品樹原則上不動（D-02），**例外**：維護者核可的安全性修補（R-07 esbuild、R-08 image-size、D-12 CodeQL 四組）與 D-14 採納的上游 PR #34／幾何檢測（v0.5.0）
+- Status: 維護骨架可用；產品樹原則上不動（D-02），**例外**：維護者核可的安全性修補（R-07 esbuild、R-08 image-size、D-12 CodeQL 四組、D-20 預覽／匯出邊界）與 D-14 採納的上游 PR #34／幾何檢測（v0.5.0）
 
 ## 結論
 
@@ -124,7 +124,7 @@ npm 自己不同意，比留著更糟，所以接受。
 - 產品流程只跑過**單主題、3 頁、`--layout-variants 1`** 這一條：沒有跑滿 12 套主題、沒有多變體（v2/v4）路徑、沒有匯出 PDF、沒有起預覽伺服器、沒有圖片／影片槽與 `media:stage`。
 - **沒有**在 Claude Code / Codex / Cursor 實際安裝並觸發這個 skill。
 - **沒有**實測 image-size 的兩個 DoS 是否真能被觸發（R-08 已改用修補版，此項不再適用）。
-- 上游審查已逐筆進行並記錄（D-07～D-09、D-13、D-14）；水位見檔頭。v0.4.12–v0.4.14 整包刻意未合併（D-13）。
+- 上游審查已逐筆進行並記錄（D-07～D-09、D-13、D-14、D-17、D-19、D-22、D-23）；水位見檔頭。v0.4.12–v0.4.14 整包刻意未合併，只有在 D-23 觸發條件成立時才重評。
 - **沒有**對上游開任何 PR、push 或 release。
 - `dev_check.ps1` **不含** Bandit；CodeQL 是獨立 workflow。
 - 本 fork 自 2026-10-17 起有自己的 GitHub Release（`v0.5.0`，D-14）；上游最新為 `0.4.14`。
