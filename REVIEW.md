@@ -63,7 +63,7 @@ WINDOWS DEV CHECK GREEN        (exit 0)
 
 唯一的 warning 是 `dashi-ppt` 的 description「lacks clear trigger phrases」——驗證器找的是英文
 `when` / `use` / `mention`，而這個 skill 的觸發詞是簡體中文（「制作 PPT、演示文稿……时使用」）。
-**不修**：改描述等於改產品的觸發行為。
+當時保留產品描述。2027-01-02 於 `29c135e9ac` 修正維護端判別，實際技能通過且沒有警告。
 
 ### 突變驗證（確認測試不是裝飾）
 
@@ -129,3 +129,8 @@ npm 自己不同意，比留著更糟，所以接受。
 - **沒有**對上游開任何 PR、push 或 release。
 - `dev_check.ps1` **不含** Bandit；CodeQL 是獨立 workflow。
 - 本 fork 自 2026-10-17 起有自己的 GitHub Release（`v0.5.0`，D-14）；上游最新為 `0.4.14`。
+
+## 2027-01-02 中文觸發語與相容下限
+
+- `29c135e9ac` 修正驗證器漏判「時使用」和「时使用」，並防止 `user`、`house` 內的 `use` 造成誤判。先重現 4 項失敗，修正後觸發語與前置資料 17 項全部通過。直接驗證隨附技能為 1 項通過、0 警告、0 問題。
+- Windows 維護檢查通過。Python 71 項、JavaScript 語法 168 份、Node 安全測試 16 項通過。4 項受符號連結權限或作業系統限制而略過。17 份維護文件的相對連結完整。依賴新鮮度嚴格檢查通過。技能、生成器和匯出流程未變更。[D-24](docs/DECISIONS.md)
