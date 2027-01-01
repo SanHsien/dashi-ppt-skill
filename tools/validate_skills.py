@@ -27,6 +27,10 @@ def _reconfigure_stdio() -> None:
             pass
 
 
+_TRIGGER_RE = re.compile(
+    r"\b(?:when|mention(?:s|ed|ing)?|use[ds]?)\b|[時时]\s*[，,]?\s*[請请]?使用",
+    re.IGNORECASE,
+)
 _FENCE_RE = re.compile(r"^---[ \t]*$")
 _BLOCK_SCALAR_RE = re.compile(r"^[>|][+-]?$")
 
@@ -104,8 +108,7 @@ def audit_skill(skill_dir: Path) -> tuple[list[str], list[str]]:
             f"Description length invalid: {len(description)} chars (must be 1-1024)"
         )
     else:
-        lowered = description.lower()
-        if not any(token in lowered for token in ("when", "mention", "use")):
+        if not _TRIGGER_RE.search(description):
             warnings.append("Description lacks clear trigger phrases")
 
     if re.search(r"^version:", frontmatter, re.M):

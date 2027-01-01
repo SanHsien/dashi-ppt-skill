@@ -17,7 +17,7 @@
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 上游整包對齊 v0.4.12–v0.4.14 | 維護者明確核准以 upstream 發版為基底重建產品樹，或上游新版含影響本 fork 安全邊界的修正 | 重放 D-12、D-14、D-20、D-21 等 fork 修補；固定輸入生成／匯出產物比對、`pwsh -NoProfile -File tools\dev_check.ps1` 與相關安全測試全綠後才更新判決 | Codex | `docs/DECISIONS.md` D-13、D-23；`docs/UPSTREAM.md` |
-| 複審 ruff 基線 | `.github/dependency-deferrals.json` 的 `revisit` 日（2026-12-21）到期，或 Dependency freshness 因 PyPI 超過 `deferredLatest` 而提醒；`revisit` 不會自動觸發任何檢查，只靠這一列追 | 決定升基線或延後：升則 ruff floor 與 `pyproject.toml` 同步、`ruff check` 與 `tools\dev_check.ps1` 綠並刪除該 deferral；延後則更新 `revisit` 與 `reason` | Codex | `.github/dependency-deferrals.json`；`REVIEW.md` ruff 基線複審（2026-11-02） |
+| 複審 ruff 基線 | [依賴延後紀錄](.github/dependency-deferrals.json) 中 ruff 的 `revisit` 日期到期，或 Dependency freshness 因 PyPI 超過 `deferredLatest` 而提醒；`revisit` 不會自動觸發任何檢查，需依紀錄手動複查 | 決定升基線或延後：升則 ruff floor 與 `pyproject.toml` 同步、`ruff check` 與 `tools\dev_check.ps1` 綠並刪除該 deferral；延後則更新 `revisit` 與 `reason` | Codex | [覆核紀錄](REVIEW.md)與 [D-24](docs/DECISIONS.md) |
 | 補上 `render:themes` script 或改呼叫端 | 上游修好 issue #29（或維護者決定本線先分叉） | `skills/dashi-ppt/project/package.json` 有該 script 或 `preview-freshness.mjs` 不再呼叫它；主題預覽過期時流程不中斷；`REVIEW.md` R-06 回註 commit | Claude Sonnet | `docs/DECISIONS.md` D-08；`REVIEW.md` R-06；`skills/dashi-ppt/project/scripts/preview-freshness.mjs:48` |
 | 升級測試基準（pytest 9 等需要新 Python 的依賴） | CI 矩陣不再測 py3.9（`.github/workflows/ci.yml:25`）時，才取消 `requirements-dev.txt:2` 的 `freshness-hold` 標記 | pytest 下限升到 9、移除標記、`CI` 全矩陣綠、`Dependency freshness` 綠 | Codex | `.github/workflows/ci.yml:25`；`requirements-dev.txt:1-2` |
 
